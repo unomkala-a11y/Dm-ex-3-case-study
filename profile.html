@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<div lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Profile Card</title>
+  <style>
+    body {
+      background-color: chartreuse;
+      text-align: center;
+    }
+    #profileCard{
+      background-color: white;
+      width: 450px;
+      margin: 40px auto;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+    #profileCard.active-status {
+      background-color: #d4edda;
+      width: 300px;
+      margin: 40px auto;
+      padding: 20px;
+      border-radius: 15px;
+      border: 3px solid #28a745;
+      box-shadow: 0 0 20px rgba(40, 167, 69 0.6);
+      transform: scale(1.05);
+      transition: all 0.3s ease;
+    }
+  </style>
+</head>
+  <div id="profileCard">
+    <img src="https://placehold.co/150x150" id="profileImage"></img>
+    <h2 id="profileName" Unathi Nomkala></h2>
+    <p id="profileRole" Software Developer></p>
+    <p id="profileBio" Sill learning about coding and experimenting new technologies></p>
+    <button id="updateNameBtn">Update Name</button>
+    <button id="updateRoleBtn">Update Role</button>
+    <button id="toggleStatusBtn">Toggle Active Status</button>
+    <button id="changeImageBtn">Change Image</button>
+</div>
+
+<script>
+ const updateNameBtn = document.getElementById("updateNameBtn")
+ const profileName = document.getElementById("profileName")
+ updateNameBtn.addEventListener('click', function(){
+  let newName = prompt("Enter new name")
+  profileName.textContent = newName
+
+ });
+ const updateRoleBtn = document.getElementById("updateRoleBtn")
+ const profileRole = document.getElementById("profileRole")
+
+ updateRoleBtn.addEventListener('click', function(){
+  let newRole = prompt("Enter new role")
+  profileRole.textContent = newRole
+ });
+
+ const toggleStatusBtn = document.getElementById("toggleStatusBtn")
+ const profileCard = document.getElementById("profileCard")
+ toggleStatusBtn.addEventListener('click', function(){
+  profileCard.classList.toggle("active-status")
+ });
+
+ const changeImageBtn = document.getElementById("changeImageBtn")
+ const profileImage = document.getElementById("profileImage")
+ changeImageBtn.addEventListener('click', function(){
+  let newImage = prompt("Enter new image Urll:")
+  profileImage.src = newImage;
+ });
+
+
+
+
+</script>
+</body>
+</html>
